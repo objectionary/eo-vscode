@@ -3,7 +3,7 @@
     "lib": [
       "es2022"
     ],
-    "module": "node16",
+    "module": "nodenext",
     "outDir": "out",
     "rootDir": "src",
     "skipLibCheck": true,
