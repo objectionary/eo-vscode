@@ -32,7 +32,7 @@
   },
   "indentationRules": {
     "decreaseIndentPattern": "^\\s+$",
-    "increaseIndentPattern": "(^\\s*\\[.*\\]\\s*>\\s*\\S+\\s*$)|(>\\s*@?\\s*$)|(>\\s*\\S+\\s*$)"
+    "increaseIndentPattern": "^(?!\\s*#)(?:[^\"\\r\\n]|\"(?:[^\"\\\\\\r\\n]|\\\\[^\\r\\n])*\")*>\\s*[^\\s\"]*\\s*$"
   },
   "surroundingPairs": [
     [

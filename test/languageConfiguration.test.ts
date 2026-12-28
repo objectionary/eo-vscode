@@ -34,6 +34,27 @@ describe("language configuration", () => {
     expect(re.test("  stdout \"hello\"")).toBe(false);
   });
 
+  it("ignores greater-than signs inside comments and quoted strings", () => {
+    const re = new RegExp(config.indentationRules.increaseIndentPattern);
+    expect(re.test("# example > foo")).toBe(false);
+    expect(re.test("  # example > foo")).toBe(false);
+    expect(re.test("  stdout \"x > y\"")).toBe(false);
+    expect(re.test("  stdout \"x > y\" > @")).toBe(true);
+    expect(re.test("  stdout \"x \\\" > y\"")).toBe(false);
+    expect(re.test("  stdout \"x \\\" > y\" > result")).toBe(true);
+    expect(re.test("  stdout \"x > y\" \"other\"")).toBe(false);
+    expect(re.test("  \"x >\" ")).toBe(false);
+  });
+
+  it("keeps ordinary binding and recursive-handle indentation", () => {
+    const re = new RegExp(config.indentationRules.increaseIndentPattern);
+    expect(re.test("  foo >")).toBe(true);
+    expect(re.test("  [x] >> rec")).toBe(true);
+    expect(re.test("  stdout \"hello\"")).toBe(false);
+    expect(re.test("  stdout \"# x > y\" > @")).toBe(true);
+    expect(re.test("  foo > bar  ")).toBe(true);
+  });
+
   it("decreases the indent on a blank indented line", () => {
     const re = new RegExp(config.indentationRules.decreaseIndentPattern);
     expect(re.test("    ")).toBe(true);
